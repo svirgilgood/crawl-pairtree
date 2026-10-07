@@ -7,6 +7,10 @@ from pyoxigraph import Store
 
 
 def clean_up(store: Store) -> Store:
+    """
+    These are post updates to run after the crawl has been created.
+    """
+    # This one adds DownloadedAllowed to rights that have creative commons
     store.update("""    PREFIX    ark: <http://ark.lib.uchicago.edu/>
     PREFIX bf:        <http://id.loc.gov/ontologies/bibframe/>
     PREFIX continuum: <https://continuum.lib.uchicago.edu/ontology/>
@@ -43,6 +47,8 @@ def clean_up(store: Store) -> Store:
         }
     }
     """)
+    # I think this is to delete duplicate rules. There can only be one rule for each item
+    # There needs to be more checks on this in either shacl or sparql
     store.update("""    PREFIX    ark: <http://ark.lib.uchicago.edu/>
        PREFIX bf:        <http://id.loc.gov/ontologies/bibframe/>
        PREFIX continuum: <https://continuum.lib.uchicago.edu/ontology/>
@@ -112,7 +118,7 @@ def clean_up(store: Store) -> Store:
                 .
             ?basisNamedRule ?premisNamedCont ?ruleNamedNode .
             FILTER(!ISBLANK(?ruleNamedNode))
-            }
+          }
         }
             """)
     return store
