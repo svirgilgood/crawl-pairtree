@@ -159,8 +159,12 @@ class BagMetadata:
                                     NamedNode(rights),
                                 )
                             )
-                        except ValueError:
-                            print(f"Error with processing rights for {self.ark_node}")
+                        except ValueError as e:
+                            print(
+                                f"Error with processing rights for {self.ark_node}; with error {e}"
+                            )
+                            print(f"dc:rights {ns.dc.rights}")
+                            print(f"rights: {rights}")
                 case "resource_constraint":
 
                     try:
