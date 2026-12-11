@@ -341,6 +341,14 @@ def parse_inventory(inventory_file: Path, root: Path, store: Store):
                     Quad(file_node, continuum_ns.hasPath, Literal(str(content_path)))
                     # Quad(file_node, continuum_ns.hasPath, Literal(str(file_path)))
                 )
+                file_size = os.path.getsize(content_path)
+                store.add(
+                    Quad(
+                        file_node,
+                        premis_ns.size,
+                        Literal(file_size, datatype=XSD.integer),
+                    )
+                )
                 logical_path = root / version / "content" / file_name
                 store.add(
                     Quad(

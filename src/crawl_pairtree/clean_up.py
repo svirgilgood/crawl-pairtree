@@ -34,13 +34,16 @@ def clean_up(store: Store) -> Store:
     }
     WHERE {
         ?arkNode
-            dc:rights ?rights ;
+            dcterms:rights ?rights ;
             ^dcterms:isPartOf ?fileNode ;
         .
         VALUES ?rights {
             <http://creativecommons.org/licenses/by-nc/4.0/>
-            <https://rightsstatements.org/page/InC-NC/1.0/>
             <http://rightsstatements.org/vocab/InC-NC/1.0/>
+            <http://rightsstatements.org/vocab/NoC-US/1.0/>
+            <http://rightsstatements.org/vocab/InC-EDU/1.0/>
+            <http://rightsstatements.org/vocab/NoC-CR/1.0/>
+
         }
         FILTER NOT EXISTS {
             ?fileNode premis:basis ?rule .

@@ -13,7 +13,7 @@ def parse_manifest(manifest_file: Path, ark_node: NamedNode, store: Store):
         manifest = json.load(mfp)
 
     if rights := manifest.get("rights"):
-        store.add(Quad(ark_node, ns.dc.rights, NamedNode(rights)))
+        store.add(Quad(ark_node, ns.dcterms.rights, NamedNode(rights)))
     """
     rights = (
         NamedNode(manifest.get("rights"))

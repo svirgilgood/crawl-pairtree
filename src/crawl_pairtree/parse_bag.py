@@ -155,7 +155,7 @@ class BagMetadata:
                             quad_list.append(
                                 Quad(
                                     self.ark_node,
-                                    ns.dc.rights,
+                                    ns.dcterms.rights,
                                     NamedNode(rights),
                                 )
                             )
@@ -163,7 +163,7 @@ class BagMetadata:
                             print(
                                 f"Error with processing rights for {self.ark_node}; with error {e}"
                             )
-                            print(f"dc:rights {ns.dc.rights}")
+                            print(f"dcterms:rights {ns.dcterms.rights}")
                             print(f"rights: {rights}")
                 case "resource_constraint":
 
@@ -171,7 +171,7 @@ class BagMetadata:
                         quad_list.append(
                             Quad(
                                 self.ark_node,
-                                ns.dc.rights,
+                                ns.dcterms.rights,
                                 NamedNode(self.resource_constraint),
                             )
                         )
@@ -180,7 +180,7 @@ class BagMetadata:
                         quad_list.append(
                             Quad(
                                 self.ark_node,
-                                ns.dc.rights,
+                                ns.dcterms.rights,
                                 Literal(self.resource_constraint),
                             )
                         )
@@ -269,7 +269,7 @@ class BagMetadata:
         quad_list.append(Quad(ark_node, ns.continuum.hasArkID, Literal(ark_id)))
         for rights in self.rights:
             if rights in ("", " "):
-                quad_list.append(Quad(ark_node, ns.dc.rights, NamedNode(rights)))
+                quad_list.append(Quad(ark_node, ns.dcterms.rights, NamedNode(rights)))
         """
         We only need the current version of the inventory. If its the initial item,
         there will only be one version. If there are many versions, we only need
