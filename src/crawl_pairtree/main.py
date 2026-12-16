@@ -282,7 +282,7 @@ def parse_inventory(inventory_file: Path, root: Path, store: Store):
         created = v_obj["created"]
 
         store.add(
-            Quad(ark_node, DCTERMS.modified, Literal(created, datatype=XSD.datetime))
+            Quad(ark_node, DCTERMS.modified, Literal(created, datatype=XSD.dateTime))
         )
         for hash, file_names in v_obj["state"].items():
             for file_name in file_names:
@@ -324,7 +324,7 @@ def parse_inventory(inventory_file: Path, root: Path, store: Store):
                     Quad(
                         file_node,
                         DCTERMS.created,
-                        Literal(created, datatype=XSD.datetime),
+                        Literal(created, datatype=XSD.dateTime),
                     )
                 )
 

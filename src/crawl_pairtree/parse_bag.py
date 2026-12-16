@@ -290,7 +290,7 @@ class BagMetadata:
                 Quad(
                     ark_node,
                     ns.dcterms.modified,
-                    Literal(created, datatype=ns.xsd.datetime),
+                    Literal(created, datatype=ns.xsd.dateTime),
                 )
             )
 
@@ -353,7 +353,7 @@ class BagMetadata:
                         Quad(
                             file_node,
                             ns.dcterms.created,
-                            Literal(created, datatype=ns.xsd.datetime),
+                            Literal(created, datatype=ns.xsd.dateTime),
                         )
                     )
 
